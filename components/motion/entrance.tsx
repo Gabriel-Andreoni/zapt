@@ -6,12 +6,14 @@ import { animate, cubicBezier, stagger } from "animejs";
 /**
  * Plays the page's entrance animations. Elements opt in with `data-enter`:
  *
- * - `hero`: rises on load, right after the headline. Its starting state lives
- *   in globals.css so it is already in place on the first paint.
+ * - `menu`: the top bar comes down on load, from left to right.
+ * - `title`: the headline rises on load, line by line. Goes on each word.
+ * - `hero`: rises right after the headline.
  * - `rise`: rises when it scrolls into view. Neighbours follow one another.
  * - `image`: uncovered from top to bottom, like a page loading.
  *
- * Each one plays once. Scroll items are only hidden here, and only while they
+ * Each one plays once. The starting state of the three load animations lives in
+ * globals.css so it is already in place on the first paint. Scroll items are only hidden here, and only while they
  * are below the screen, so the content never depends on JavaScript to show up.
  */
 
@@ -23,11 +25,22 @@ const from = {
 };
 
 const motion = {
+  menu: {
+    opacity: [0, 1],
+    translateY: ["-12px", "0px"],
+    duration: 600,
+    delay: stagger(60),
+  },
+  title: {
+    opacity: [0, 1],
+    translateY: ["28px", "0px"],
+    duration: 800,
+  },
   hero: {
     opacity: [0, 1],
     translateY: ["16px", "0px"],
     duration: 600,
-    delay: stagger(70),
+    delay: stagger(70, { start: 240 }),
   },
   rise: {
     opacity: [0, 1],
@@ -44,6 +57,13 @@ const motion = {
 
 /** How far above the bottom of the screen an element is when it starts. */
 const startLine = { rise: "12%", image: "30%" };
+
+/** Delays each word by the line it landed on at the current screen width. */
+function delayByLine(words: HTMLElement[]) {
+  const tops = words.map((word) => word.offsetTop);
+  const lines = [...new Set(tops)].sort((a, b) => a - b);
+  return (_: unknown, index = 0) => lines.indexOf(tops[index]) * 90;
+}
 
 function clearStyles(element: HTMLElement) {
   element.style.removeProperty("opacity");
@@ -67,6 +87,7 @@ export function EntranceAnimations() {
 
       const animation = animate(elements, {
         ...motion[kind],
+        ...(kind === "title" && { delay: delayByLine(elements) }),
         ease: easeOut,
         onComplete: () => {
           running.delete(animation);
@@ -101,7 +122,9 @@ export function EntranceAnimations() {
       return observer;
     });
 
-    play("hero", find("hero"));
+    for (const kind of ["menu", "title", "hero"] as const) {
+      play(kind, find(kind));
+    }
 
     return () => {
       observers.forEach((observer) => observer.disconnect());

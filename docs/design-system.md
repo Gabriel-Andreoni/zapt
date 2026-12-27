@@ -42,10 +42,11 @@ Use the lime highlight sparingly for the highest-priority action, status or key 
 
 Entrances use anime.js, all in `components/motion/entrance.tsx`. Mark an element with `data-enter`; do not write one-off animations in a section.
 
-- Headings, section text and the closing invitation never wait for an animation. Only supporting content enters.
-- Hero: the text, buttons and three steps rise in order after the headline, which is there from the first paint.
+- Section headings, section text and the closing invitation never wait for an animation. Only the hero and supporting content enter.
+- Hero: the top bar comes down while the headline rises line by line. The text, buttons and three steps follow.
+- Mobile menu: opens in 200 ms with a short drop, and closes at once.
 - Services and work steps: rise 20 px in reading order. Project images: uncovered from top to bottom, like a page loading.
-- Each entrance plays once, in under a second, with a strong ease-out. No bounce, parallax, looping, letter-by-letter text or animated numbers.
+- Each entrance plays once, in about a second, with a strong ease-out. No bounce, parallax, looping, letter-by-letter text or animated numbers.
 - With `prefers-reduced-motion`, everything is simply in place.
 
 ## Copy

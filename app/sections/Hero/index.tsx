@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -40,6 +40,7 @@ function HeroNavigation() {
     >
       <Link
         href="/"
+        data-enter="menu"
         aria-label="Zapt — página inicial"
         className={`group flex shrink-0 items-center gap-3 rounded-lg ${focus}`}
       >
@@ -59,6 +60,7 @@ function HeroNavigation() {
       </Link>
 
       <nav
+        data-enter="menu"
         aria-label="Navegação principal"
         className="hidden items-center gap-8 md:flex"
       >
@@ -75,6 +77,7 @@ function HeroNavigation() {
 
       <a
         href="#contato"
+        data-enter="menu"
         className={`hidden min-h-11 items-center gap-2 rounded-lg border border-white/18 bg-white/[0.07] px-4 text-sm font-semibold text-white transition-[background-color,border-color,color] duration-150 hover:border-brand-highlight/60 hover:bg-white/[0.11] hover:text-brand-highlight md:inline-flex ${focus}`}
       >
         Pedir orçamento
@@ -83,6 +86,7 @@ function HeroNavigation() {
 
       <button
         type="button"
+        data-enter="menu"
         aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
         aria-expanded={menuOpen}
         aria-controls="hero-mobile-menu"
@@ -96,7 +100,7 @@ function HeroNavigation() {
         <nav
           id="hero-mobile-menu"
           aria-label="Navegação móvel"
-          className="absolute top-[calc(100%_-_0.25rem)] right-6 left-6 rounded-xl border border-white/15 bg-[#0a1730] p-2 shadow-[0_24px_65px_rgba(0,0,0,0.35)] md:hidden"
+          className="absolute top-[calc(100%_-_0.25rem)] right-6 left-6 rounded-xl border border-white/15 bg-[#0a1730] p-2 shadow-[0_24px_65px_rgba(0,0,0,0.35)] transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none md:hidden starting:-translate-y-2 starting:opacity-0"
         >
           {navigation.map(({ label, href }) => (
             <a
@@ -122,6 +126,18 @@ function HeroNavigation() {
   );
 }
 
+/** Wraps each word so the headline can enter line by line at any width. */
+function TitleWords({ children }: { children: string }) {
+  return children.split(" ").map((word, index) => (
+    <Fragment key={index}>
+      {index > 0 && " "}
+      <span data-enter="title" className="inline-block">
+        {word}
+      </span>
+    </Fragment>
+  ));
+}
+
 export default function Hero() {
   return (
     <section
@@ -141,11 +157,14 @@ export default function Hero() {
           id="hero-title"
           className="max-w-[19ch] text-[clamp(2.5rem,6.4vw,5.75rem)] leading-[1.02] font-bold tracking-[-0.05em] text-balance"
         >
-          Sites, aplicativos e sistemas{" "}
-          <span className="whitespace-nowrap text-brand-highlight">
+          <TitleWords>Sites, aplicativos e sistemas</TitleWords>{" "}
+          <span
+            data-enter="title"
+            className="inline-block whitespace-nowrap text-brand-highlight"
+          >
             sob medida
           </span>{" "}
-          para a sua empresa
+          <TitleWords>para a sua empresa</TitleWords>
         </h1>
 
         <p
