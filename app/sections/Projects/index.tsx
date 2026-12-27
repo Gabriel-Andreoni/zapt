@@ -1,9 +1,9 @@
 import Image, { type StaticImageData } from "next/image";
 import { LockKeyhole } from "lucide-react";
 import { PrimaryAction } from "@/components/ui/primary-action";
-import mvQuiosques from "@/public/projects/mv-quiosques.png";
-import valverdeEngenharia from "@/public/projects/valverde-engenharia.png";
-import playgroundsMagia from "@/public/projects/playgrounds-magia.png";
+import mvQuiosques from "@/public/projects/mv-quiosques.jpg";
+import valverdeEngenharia from "@/public/projects/valverde-engenharia.jpg";
+import playgroundsMagia from "@/public/projects/playgrounds-magia.jpg";
 
 type Project = {
   id: string;
@@ -22,7 +22,7 @@ const featuredProject: Project = {
   domain: "mvquiosques.com.br",
   image: mvQuiosques,
   imageAlt:
-    "Página inicial da MV Quiosques, com um pergolado de madeira à beira da piscina.",
+    "Página inicial da MV Quiosques, com quiosques de sapê à beira da piscina e a chamada Quiosques de Madeira Sob Medida.",
 };
 
 const projects: Project[] = [
