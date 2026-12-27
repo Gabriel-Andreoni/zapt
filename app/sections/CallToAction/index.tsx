@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { PrimaryAction } from "@/components/ui/primary-action";
+import { whatsappUrl } from "@/lib/contact";
 
 export function CallToAction() {
   return (
@@ -38,10 +39,13 @@ export function CallToAction() {
             </p>
 
             <PrimaryAction
-              href="#contato"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-8"
+              aria-label="Chamar no WhatsApp (abre em uma nova aba)"
             >
-              Conversar sobre meu projeto
+              Chamar no WhatsApp
             </PrimaryAction>
 
             <p className="mt-4 flex items-center gap-2 text-sm text-white/85">
