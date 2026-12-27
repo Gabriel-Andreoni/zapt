@@ -48,6 +48,10 @@ const projects: Project[] = [
   },
 ];
 
+function getProjectUrl(project: Project) {
+  return `https://www.${project.domain}/`;
+}
+
 function ProjectPreview({
   project,
   featured = false,
@@ -56,7 +60,12 @@ function ProjectPreview({
   featured?: boolean;
 }) {
   return (
-    <div className="min-w-0 overflow-hidden rounded-xl border border-brand-primary/10 bg-surface-soft sm:rounded-2xl">
+    <a
+      href={getProjectUrl(project)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block min-w-0 overflow-hidden rounded-xl border border-brand-primary/10 bg-surface-soft transition-colors duration-150 hover:border-brand-primary/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary motion-reduce:transition-none sm:rounded-2xl"
+    >
       <div
         aria-hidden="true"
         className="flex h-9 items-center gap-3 border-b border-brand-primary/8 px-3 sm:h-10 sm:px-4"
@@ -82,14 +91,15 @@ function ProjectPreview({
         }
         className="aspect-[1.94] h-auto w-full object-cover object-top"
       />
-    </div>
+      <span className="sr-only">(abre o site em uma nova aba)</span>
+    </a>
   );
 }
 
 function ProjectLink({ project }: { project: Project }) {
   return (
     <a
-      href={`https://www.${project.domain}/`}
+      href={getProjectUrl(project)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Visitar site da ${project.name} (abre em uma nova aba)`}
