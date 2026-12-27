@@ -20,44 +20,35 @@ export function Footer() {
       aria-labelledby="footer-title"
       aria-describedby="footer-description"
     >
-      <div className="relative isolate overflow-hidden bg-[radial-gradient(circle_at_76%_16%,rgba(199,243,63,0.30),transparent_24%),radial-gradient(circle_at_12%_82%,rgba(24,168,232,0.38),transparent_35%),linear-gradient(136deg,#061f63_0%,#063db8_48%,#052777_100%)] text-white shadow-[0_30px_80px_rgba(6,31,99,0.28)]">
+      <div className="relative isolate overflow-hidden bg-[#061f63] text-white">
           <div
             className="pointer-events-none absolute inset-0 -z-30 bg-[linear-gradient(rgba(255,255,255,0.10)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.10)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent_82%)]"
             aria-hidden="true"
           />
 
           <div
-            className="pointer-events-none absolute -top-40 -right-44 -z-20 size-[34rem] rounded-full border border-[#c7f33f]/25 shadow-[inset_0_0_0_4rem_rgba(199,243,63,0.025),inset_0_0_0_9rem_rgba(199,243,63,0.025)] sm:-right-32"
+            className="pointer-events-none absolute -top-40 -right-44 -z-20 size-[34rem] rounded-full border border-[#c7f33f]/25 sm:-right-32"
             aria-hidden="true"
           >
-            <span className="absolute top-28 left-12 size-3 rounded-full bg-[#c7f33f] shadow-[0_0_34px_rgba(199,243,63,0.8)]" />
-            <span className="absolute bottom-8 left-36 size-2 rounded-full bg-[#c7f33f] shadow-[0_0_28px_rgba(199,243,63,0.75)]" />
+            <span className="absolute top-28 left-12 size-3 rounded-full bg-[#c7f33f]" />
+            <span className="absolute bottom-8 left-36 size-2 rounded-full bg-[#c7f33f]" />
           </div>
 
           <div className="relative mx-auto grid w-full max-w-7xl gap-8 px-6 pt-12 pb-8 sm:gap-12 sm:px-10 sm:pt-16 sm:pb-10 lg:min-h-[33rem] lg:grid-cols-12 lg:items-end lg:gap-8 lg:px-14 lg:pt-20 lg:pb-14 xl:px-16">
             <div className="lg:col-span-7">
-              <p className="flex items-center gap-3 text-xs font-bold tracking-[0.12em] text-[#c7f33f] uppercase">
-                <span
-                  className="h-0.5 w-9 rounded-full bg-[#c7f33f]"
-                  aria-hidden="true"
-                />
-                Vamos continuar por perto
-              </p>
-
               <h2
                 id="footer-title"
-                className="mt-7 max-w-[9ch] text-[clamp(3.25rem,9vw,6.75rem)] leading-[0.86] font-semibold tracking-[-0.075em] text-balance"
+                className="max-w-[9ch] text-[clamp(3.25rem,9vw,6.75rem)] leading-[0.86] font-semibold tracking-[-0.075em] text-balance"
               >
-                A gente se vê{" "}
-                <span className="block text-[#c7f33f]">em breve.</span>
+                Fale com{" "}
+                <span className="block text-[#c7f33f]">a gente</span>
               </h2>
 
               <p
                 id="footer-description"
                 className="mt-7 max-w-md text-base leading-7 text-white/68 sm:text-lg"
               >
-                Ou agora mesmo, se já existe uma ideia pedindo para sair do
-                papel.
+                Mande uma mensagem contando o que a sua empresa precisa.
               </p>
 
               <PrimaryAction
@@ -72,7 +63,7 @@ export function Footer() {
             </div>
 
             <nav
-              className="rounded-[1.4rem] border border-white/15 bg-white/[0.08] p-4 shadow-[0_22px_50px_rgba(6,31,99,0.18)] backdrop-blur-xl sm:p-6 lg:col-span-4 lg:col-start-9"
+              className="rounded-[1.4rem] border border-white/15 bg-[#0d2a75] p-4 sm:p-6 lg:col-span-4 lg:col-start-9"
               aria-labelledby="footer-navigation-title"
             >
               <p

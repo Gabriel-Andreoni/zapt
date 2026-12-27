@@ -88,7 +88,7 @@ function HeroNavigation() {
 
       <a
         href="#contato"
-        className={`hidden min-h-11 items-center gap-2 rounded-lg border border-white/18 bg-white/[0.07] px-4 text-sm font-semibold text-white backdrop-blur-md transition-[background-color,border-color,color] duration-150 hover:border-brand-highlight/60 hover:bg-white/[0.11] hover:text-brand-highlight md:inline-flex ${focus}`}
+        className={`hidden min-h-11 items-center gap-2 rounded-lg border border-white/18 bg-white/[0.07] px-4 text-sm font-semibold text-white transition-[background-color,border-color,color] duration-150 hover:border-brand-highlight/60 hover:bg-white/[0.11] hover:text-brand-highlight md:inline-flex ${focus}`}
       >
         Pedir orçamento
         <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -109,7 +109,7 @@ function HeroNavigation() {
         <nav
           id="hero-mobile-menu"
           aria-label="Navegação móvel"
-          className="absolute top-[calc(100%_-_0.25rem)] right-6 left-6 rounded-xl border border-white/15 bg-[#0a1730]/98 p-2 shadow-[0_24px_65px_rgba(0,0,0,0.35)] backdrop-blur-xl md:hidden"
+          className="absolute top-[calc(100%_-_0.25rem)] right-6 left-6 rounded-xl border border-white/15 bg-[#0a1730] p-2 shadow-[0_24px_65px_rgba(0,0,0,0.35)] md:hidden"
         >
           {navigation.map(({ label, href }) => (
             <a
@@ -141,9 +141,6 @@ function ProjectStudio() {
       aria-hidden="true"
       className="relative mx-auto h-[30rem] w-full max-w-[42rem] sm:h-[35rem] lg:h-[39rem]"
     >
-      <div className="absolute top-[5%] right-[3%] size-[72%] rounded-full bg-brand-primary/35 blur-[90px]" />
-      <div className="absolute right-[8%] bottom-[8%] size-[45%] rounded-full bg-brand-secondary/20 blur-[70px]" />
-
       <div className="absolute top-[4%] right-[2%] left-[2%] z-10 overflow-hidden rounded-xl border border-white/15 bg-[#0c1c38]/92 shadow-[0_34px_90px_rgba(0,0,0,0.42)] backdrop-blur-xl sm:right-[5%] sm:left-[5%] lg:right-0 lg:left-[4%]">
         <div className="flex h-12 items-center justify-between border-b border-white/10 px-4 sm:px-5">
           <div className="flex items-center gap-2">
@@ -311,10 +308,6 @@ export default function Hero() {
       className="relative isolate min-h-dvh overflow-hidden bg-[#08152c] text-white"
     >
       <div
-        className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(circle_at_10%_18%,rgba(5,84,242,0.38),transparent_30rem),radial-gradient(circle_at_88%_30%,rgba(24,168,232,0.20),transparent_28rem),linear-gradient(135deg,#08152c_0%,#071226_55%,#091a34_100%)]"
-        aria-hidden="true"
-      />
-      <div
         className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.055)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.055)_1px,transparent_1px)] bg-[size:48px_48px] opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_88%)]"
         aria-hidden="true"
       />
@@ -323,25 +316,18 @@ export default function Hero() {
 
       <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-6 pt-10 pb-16 sm:px-10 sm:pt-14 sm:pb-20 lg:min-h-[calc(100dvh-6.25rem)] lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pt-8 lg:pb-16">
         <div className="relative z-20 lg:col-span-5">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.06] px-3 py-2 text-[0.68rem] font-bold tracking-[0.105em] text-white/75 uppercase backdrop-blur-md sm:text-xs">
-            <span className="relative flex size-2" aria-hidden="true">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-highlight opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex size-2 rounded-full bg-brand-highlight" />
-            </span>
-            Estratégia · design · desenvolvimento
-          </p>
-
           <h1
             id="hero-title"
-            className="mt-7 max-w-[11ch] text-[clamp(3rem,7.4vw,6.4rem)] leading-[0.91] font-bold tracking-[-0.073em] text-balance"
+            className="max-w-[16ch] text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.02] font-bold tracking-[-0.05em] text-balance"
           >
-            Sua ideia, pronta para{" "}
-            <span className="text-brand-highlight">avançar.</span>
+            Sites, aplicativos e sistemas{" "}
+            <span className="whitespace-nowrap text-brand-highlight">sob medida</span> para a sua
+            empresa
           </h1>
 
           <p className="mt-7 max-w-[41rem] text-base leading-7 text-pretty text-white/68 sm:text-lg lg:max-w-[34rem] lg:text-xl lg:leading-8">
-            A Zapt transforma desafios de negócio em sites, aplicativos e
-            sistemas claros, rápidos e preparados para evoluir.
+            A Zapt entende como o seu negócio funciona, desenvolve o que ele
+            precisa e continua por perto depois do lançamento.
           </p>
 
           <div className="mt-8 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center">
@@ -356,16 +342,16 @@ export default function Hero() {
               href="#produtos"
               className={`inline-flex min-h-14 items-center justify-center gap-3 rounded-lg px-4 text-sm font-bold whitespace-nowrap text-white/78 transition-[background-color,color] duration-150 hover:bg-white/[0.07] hover:text-white sm:min-h-16 sm:text-base ${focus}`}
             >
-              Ver nossas soluções
+              Ver serviços
               <ArrowRight className="size-4" aria-hidden="true" />
             </a>
           </div>
 
           <div className="mt-10 grid max-w-xl grid-cols-3 border-t border-white/12 pt-5 sm:mt-12 sm:pt-6">
             {[
-              ["01", "Imersão"],
-              ["02", "Construção"],
-              ["03", "Evolução"],
+              ["01", "Entender"],
+              ["02", "Construir"],
+              ["03", "Acompanhar"],
             ].map(([number, label]) => (
               <div
                 key={number}

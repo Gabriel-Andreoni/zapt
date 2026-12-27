@@ -18,7 +18,7 @@ const featuredProject: Project = {
   id: "mv-quiosques",
   name: "MV Quiosques",
   description:
-    "Uma vitrine para quiosques, decks e pergolados, com serviços organizados e acesso ao orçamento.",
+    "Site para uma empresa de quiosques, decks e pergolados, com os serviços separados por tipo e pedido de orçamento.",
   domain: "mvquiosques.com.br",
   image: mvQuiosques,
   imageAlt:
@@ -30,7 +30,7 @@ const projects: Project[] = [
     id: "valverde-engenharia",
     name: "Valverde Engenharia",
     description:
-      "Segurança contra incêndio apresentada com clareza, dos serviços de AVCB e CLCB ao agendamento de vistorias.",
+      "Site para uma empresa de segurança contra incêndio, com os serviços de AVCB e CLCB e agendamento de vistoria.",
     domain: "valverdeengenharia.com.br",
     image: valverdeEngenharia,
     imageAlt:
@@ -40,7 +40,7 @@ const projects: Project[] = [
     id: "playgrounds-magia",
     name: "Playgrounds Magia",
     description:
-      "Playgrounds de madeira em uma experiência visual que apresenta modelos, projetos sob medida e contato para orçamento.",
+      "Site para uma fabricante de playgrounds de madeira, com modelos, projetos sob medida e contato para orçamento.",
     domain: "playgroundsmagia.com.br",
     image: playgroundsMagia,
     imageAlt:
@@ -56,7 +56,7 @@ function ProjectPreview({
   featured?: boolean;
 }) {
   return (
-    <div className="min-w-0 overflow-hidden rounded-xl border border-brand-primary/10 bg-surface-soft shadow-[0_12px_32px_rgba(5,84,242,0.08)] sm:rounded-2xl">
+    <div className="min-w-0 overflow-hidden rounded-xl border border-brand-primary/10 bg-surface-soft sm:rounded-2xl">
       <div
         aria-hidden="true"
         className="flex h-9 items-center gap-3 border-b border-brand-primary/8 px-3 sm:h-10 sm:px-4"
@@ -101,7 +101,7 @@ function ProjectLink({ project }: { project: Project }) {
 }
 
 const cardClassName =
-  "min-w-0 rounded-3xl border border-brand-primary/10 bg-white/85 shadow-[0_8px_32px_rgba(5,84,242,0.035)]";
+  "min-w-0 rounded-3xl border border-brand-primary/10 bg-white";
 
 export function Projects() {
   return (
@@ -110,23 +110,18 @@ export function Projects() {
       aria-labelledby="projects-title"
       className="relative isolate w-full scroll-mt-8 py-12 md:scroll-mt-16 md:py-16 lg:py-20"
     >
-      
-
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header className="mb-8 md:mb-12">
-          <p className="inline-flex rounded-full border border-brand-primary/10 bg-brand-primary/10 px-3 py-1.5 text-sm font-semibold text-brand-primary">
-            Projetos selecionados
-          </p>
           <h2
             id="projects-title"
-            className="mt-5 text-[clamp(2.5rem,5.4vw,4.5rem)] leading-[1.02] font-bold tracking-[-0.055em] text-ink"
+            className="text-[clamp(2.5rem,5.4vw,4.5rem)] leading-[1.02] font-bold tracking-[-0.055em] text-ink"
           >
-            Ideias que já
-            <span className="block text-brand-primary">ganharam forma.</span>
+            Sites que já
+            <span className="block text-brand-primary">estão no ar</span>
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-7 text-pretty text-ink/70 sm:text-lg">
-            Conheça sites que apresentam negócios, conectam pessoas e abrem
-            novas conversas.
+            Três empresas que já usam um site feito pela Zapt. Clique para
+            visitar cada um.
           </p>
         </header>
 
@@ -181,16 +176,12 @@ export function Projects() {
           </div>
 
           <div className="relative isolate flex flex-col gap-6 overflow-hidden rounded-3xl bg-[#08152c] p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_0%,rgba(24,168,232,0.22),transparent_65%)]"
-            />
             <div>
               <h3 className="text-2xl leading-tight font-bold tracking-[-0.035em] text-balance sm:text-3xl">
-                O próximo projeto pode ser o seu.
+                Precisa de um site ou de um sistema?
               </h3>
               <p className="mt-2 text-base text-white/75 sm:text-lg">
-                Vamos dar forma à sua ideia.
+                Conte o que a sua empresa faz e o que falta hoje.
               </p>
             </div>
             <PrimaryAction

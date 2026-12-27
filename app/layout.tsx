@@ -4,9 +4,9 @@ import "./globals.css";
 
 
 export const metadata: Metadata = {
-  title: "Zapt — Produtos digitais que fazem negócios avançar",
+  title: "Zapt | Sites, aplicativos e sistemas sob medida",
   description:
-    "Sites, aplicativos e sistemas sob medida, da estratégia ao lançamento.",
+    "A Zapt faz sites, aplicações web e sistemas de gestão sob medida para empresas, e moderniza sistemas antigos.",
 };
 
 export default function RootLayout({
