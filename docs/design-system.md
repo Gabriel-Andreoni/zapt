@@ -6,7 +6,7 @@ This guide adapts the polish and compositional discipline associated with Tailwi
 
 - Clear, confident and technical without looking cold.
 - Premium spacing, strong hierarchy and a small number of decisive accents.
-- Product proof is built in HTML/CSS whenever possible, so it remains responsive, sharp and themeable.
+- Product proof comes from real client work. Do not build invented interface panels, sample metrics or decorative charts.
 - The interface should feel intentionally designed for Zapt, never like an unchanged template.
 
 ## Color

@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   Code2,
   Database,
   RefreshCw,
@@ -14,7 +13,6 @@ interface Product {
   subtitle?: string;
   description: string;
   icon: React.ComponentType<{ className?: string }>;
-  span: string;
   tone: ProductTone;
 }
 
@@ -25,7 +23,6 @@ const products: Product[] = [
     description:
       "Apresentam a sua empresa e levam o visitante até o contato. Cuidamos do design, dos textos e da velocidade da página.",
     icon: Rocket,
-    span: "col-span-1 sm:col-span-2 xl:col-span-2 xl:row-span-2",
     tone: "primary",
   },
   {
@@ -34,7 +31,6 @@ const products: Product[] = [
     description:
       "Sistemas que rodam no navegador, feitos para uma tarefa específica da sua equipe ou dos seus clientes.",
     icon: Code2,
-    span: "col-span-1 sm:col-span-2 xl:col-span-2",
     tone: "paper",
   },
   {
@@ -44,7 +40,6 @@ const products: Product[] = [
     description:
       "Reúnem cadastros, processos e dados em um só lugar, seguindo a rotina da sua empresa.",
     icon: Database,
-    span: "col-span-1",
     tone: "sky",
   },
   {
@@ -54,7 +49,6 @@ const products: Product[] = [
     description:
       "Revisamos sistemas antigos para corrigir lentidão, atualizar a tecnologia e facilitar a manutenção.",
     icon: RefreshCw,
-    span: "col-span-1",
     tone: "highlight",
   },
 ];
@@ -101,42 +95,7 @@ const toneStyles: Record<
 };
 
 const cardBase =
-  "group relative flex min-h-64 overflow-hidden rounded-3xl border p-6 shadow-[0_18px_50px_rgba(16,24,43,0.07)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_26px_70px_rgba(16,24,43,0.13)] motion-reduce:transition-none md:p-8";
-
-function FeaturedPreview() {
-  const barHeights = [40, 65, 50, 85, 70, 100];
-
-  return (
-    <div
-      className="pointer-events-none absolute -right-6 -bottom-7 w-[72%] max-w-90 -rotate-6 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2 group-hover:-rotate-3 motion-reduce:transition-none"
-      aria-hidden="true"
-    >
-      <div className="overflow-hidden rounded-2xl border border-white/25 bg-white/10 shadow-2xl backdrop-blur-md">
-        <div className="flex items-center gap-1.5 border-b border-white/15 px-3 py-2.5">
-          <span className="size-2 rounded-full bg-white/40" />
-          <span className="size-2 rounded-full bg-brand-secondary" />
-          <span className="size-2 rounded-full bg-brand-highlight" />
-        </div>
-        <div className="space-y-2 p-4">
-          <div className="h-2 w-3/4 rounded-full bg-white/30" />
-          <div className="h-2 w-1/2 rounded-full bg-white/20" />
-          <div className="mt-4 flex h-20 items-end gap-2">
-            {barHeights.map((height, index) => (
-              <span
-                key={height}
-                className="w-full origin-bottom animate-pulse rounded-t-sm bg-white/60 motion-reduce:animate-none"
-                style={{
-                  height: `${height}%`,
-                  animationDelay: `${index * 140}ms`,
-                }}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+  "group relative flex overflow-hidden rounded-3xl border p-6 shadow-[0_18px_50px_rgba(16,24,43,0.07)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_26px_70px_rgba(16,24,43,0.13)] motion-reduce:transition-none md:p-8";
 
 export function Services() {
   return (
@@ -160,34 +119,19 @@ export function Services() {
         </header>
 
         <ul
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 xl:grid-cols-4 xl:auto-rows-[minmax(16rem,auto)]"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6"
           aria-label="Serviços da Zapt"
           role="list"
         >
           {products.map((product) => {
             const tone = toneStyles[product.tone];
-            const isFeatured = product.tone === "primary";
 
             return (
               <li
                 key={product.id}
-                className={`${cardBase} ${tone.card} ${product.span} ${
-                  isFeatured
-                    ? "min-h-[30rem] sm:min-h-[32rem] xl:min-h-[34rem]"
-                    : ""
-                }`}
+                className={`${cardBase} ${tone.card}`}
                 aria-labelledby={`${product.id}-title`}
               >
-                {isFeatured && (
-                  <>
-                    <div
-                      className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.28)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.28)_1px,transparent_1px)] bg-[size:36px_36px] opacity-[0.14] [mask-image:radial-gradient(ellipse_at_80%_20%,black_25%,transparent_70%)]"
-                      aria-hidden="true"
-                    />
-                    <FeaturedPreview />
-                  </>
-                )}
-
                 <div className="relative z-10 flex h-full w-full flex-col">
                   <span
                     className={`mb-5 inline-flex size-12 items-center justify-center rounded-2xl ring-1 ${tone.icon}`}
@@ -209,9 +153,7 @@ export function Services() {
                   </h3>
 
                   <p
-                    className={`mt-3 max-w-xl text-sm leading-relaxed md:text-base ${tone.description} ${
-                      isFeatured ? "max-w-[85%]" : ""
-                    }`}
+                    className={`mt-3 max-w-xl text-sm leading-relaxed md:text-base ${tone.description}`}
                   >
                     {product.description}
                   </p>
