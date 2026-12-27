@@ -148,12 +148,18 @@ export default function Hero() {
           para a sua empresa
         </h1>
 
-        <p className="mt-7 max-w-[41rem] text-base leading-7 text-pretty text-white/68 sm:text-lg lg:text-xl lg:leading-8">
+        <p
+          data-enter="hero"
+          className="mt-7 max-w-[41rem] text-base leading-7 text-pretty text-white/68 sm:text-lg lg:text-xl lg:leading-8"
+        >
           A Zapt entende como o seu negócio funciona, desenvolve o que ele
           precisa e continua por perto depois do lançamento.
         </p>
 
-        <div className="mt-8 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:items-center">
+        <div
+          data-enter="hero"
+          className="mt-8 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:items-center"
+        >
           <PrimaryAction
             href="#contato"
             className="gap-2 px-5 sm:px-5"
@@ -180,12 +186,14 @@ export default function Hero() {
               key={number}
               className="min-w-0 border-r border-white/10 px-3 first:pl-0 last:border-r-0"
             >
-              <p className="font-mono text-[0.62rem] font-bold text-brand-secondary">
-                {number}
-              </p>
-              <p className="mt-1 truncate text-xs font-semibold text-white/56 sm:text-sm">
-                {label}
-              </p>
+              <div data-enter="hero">
+                <p className="font-mono text-[0.62rem] font-bold text-brand-secondary">
+                  {number}
+                </p>
+                <p className="mt-1 truncate text-xs font-semibold text-white/56 sm:text-sm">
+                  {label}
+                </p>
+              </div>
             </div>
           ))}
         </div>

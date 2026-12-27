@@ -6,6 +6,7 @@ import { CallToAction } from "./sections/CallToAction";
 import { Footer } from "./sections/Footer";
 import { Services } from "./sections/Services";
 import { Projects } from "./sections/Projects";
+import { EntranceAnimations } from "@/components/motion/entrance";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <About />
       <CallToAction />
       <Footer />
+      <EntranceAnimations />
     </main>
   );
 }

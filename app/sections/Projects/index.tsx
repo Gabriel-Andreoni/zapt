@@ -81,6 +81,7 @@ function ProjectPreview({
         </div>
       </div>
       <Image
+        data-enter="image"
         src={project.image}
         alt={project.imageAlt}
         placeholder="blur"
