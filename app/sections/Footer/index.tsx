@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { PrimaryAction } from "@/components/ui/primary-action";
+import { contact, whatsappUrl } from "@/lib/contact";
 
 const footerLinks = [
   { name: "Serviços", href: "#produtos" },
@@ -9,100 +8,30 @@ const footerLinks = [
   { name: "Contato", href: "#contato" },
 ];
 
-const whatsappMessage = encodeURIComponent(
-  "Olá! Conheci a Zapt pelo site e quero conversar sobre um projeto.",
-);
+const contactLinks = [
+  contact.whatsapp && { name: "WhatsApp", href: whatsappUrl },
+  contact.email && { name: contact.email, href: `mailto:${contact.email}` },
+  contact.instagram && {
+    name: "Instagram",
+    href: `https://www.instagram.com/${contact.instagram}/`,
+  },
+].filter((link) => !!link);
+
+const linkClassName =
+  "inline-flex min-h-11 items-center rounded-md text-base font-medium text-white/80 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-highlight";
 
 export function Footer() {
   return (
-    <footer
-      className="w-full"
-      aria-labelledby="footer-title"
-      aria-describedby="footer-description"
-    >
-      <div className="relative isolate overflow-hidden bg-[#061f63] text-white">
-          <div
-            className="pointer-events-none absolute inset-0 -z-30 bg-[linear-gradient(rgba(255,255,255,0.10)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.10)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent_82%)]"
-            aria-hidden="true"
-          />
-
-          <div
-            className="pointer-events-none absolute -top-40 -right-44 -z-20 size-[34rem] rounded-full border border-[#c7f33f]/25 sm:-right-32"
-            aria-hidden="true"
-          >
-            <span className="absolute top-28 left-12 size-3 rounded-full bg-[#c7f33f]" />
-            <span className="absolute bottom-8 left-36 size-2 rounded-full bg-[#c7f33f]" />
-          </div>
-
-          <div className="relative mx-auto grid w-full max-w-7xl gap-8 px-6 pt-12 pb-8 sm:gap-12 sm:px-10 sm:pt-16 sm:pb-10 lg:min-h-[33rem] lg:grid-cols-12 lg:items-end lg:gap-8 lg:px-14 lg:pt-20 lg:pb-14 xl:px-16">
-            <div className="lg:col-span-7">
-              <h2
-                id="footer-title"
-                className="max-w-[9ch] text-[clamp(3.25rem,9vw,6.75rem)] leading-[0.86] font-semibold tracking-[-0.075em] text-balance"
-              >
-                Fale com{" "}
-                <span className="block text-[#c7f33f]">a gente</span>
-              </h2>
-
-              <p
-                id="footer-description"
-                className="mt-7 max-w-md text-base leading-7 text-white/68 sm:text-lg"
-              >
-                Mande uma mensagem contando o que a sua empresa precisa.
-              </p>
-
-              <PrimaryAction
-                href={`https://wa.me/?text=${whatsappMessage}`}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-8"
-                aria-label="Chamar a Zapt no WhatsApp (abre em uma nova aba)"
-              >
-                Chamar no WhatsApp
-              </PrimaryAction>
-            </div>
-
-            <nav
-              className="rounded-[1.4rem] border border-white/15 bg-[#0d2a75] p-4 sm:p-6 lg:col-span-4 lg:col-start-9"
-              aria-labelledby="footer-navigation-title"
-            >
-              <p
-                id="footer-navigation-title"
-                className="font-mono text-[0.62rem] font-bold tracking-[0.16em] text-white/65 uppercase"
-              >
-                Navegue
-              </p>
-
-              <ul className="mt-4" role="list">
-                {footerLinks.map((item) => (
-                  <li
-                    key={item.name}
-                    className="border-b border-white/12 last:border-b-0"
-                  >
-                    <a
-                      href={item.href}
-                      className="group flex items-center justify-between gap-4 py-2.5 text-base font-semibold text-white transition-colors hover:text-[#c7f33f] focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c7f33f] sm:py-3.5"
-                    >
-                      {item.name}
-                      <ArrowUpRight
-                        className="size-4 text-[#c7f33f] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-
-          <div className="border-t border-white/13">
-            <div className="mx-auto grid w-full max-w-7xl grid-cols-2 items-center gap-4 px-6 py-5 text-sm text-white/65 sm:px-10 sm:py-6 lg:grid-cols-[1fr_auto_1fr] lg:px-14 xl:px-16">
+    <footer className="w-full bg-[#08152c] text-white">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-12 lg:px-8">
+        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+          <div>
             <a
               href="#"
-              className="group inline-flex w-fit items-center gap-2.5 font-bold text-white focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c7f33f]"
-              aria-label="Voltar ao início"
+              aria-label="Zapt, voltar ao início"
+              className="inline-flex items-center gap-3 rounded-lg text-xl font-bold tracking-[-0.04em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-highlight"
             >
-              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm transition-transform group-hover:-rotate-3 group-hover:scale-105">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-white p-1.5">
                 <Image
                   src="/logo.png"
                   alt=""
@@ -113,21 +42,46 @@ export function Footer() {
               </span>
               Zapt
             </a>
+            <p className="mt-4 max-w-xs text-base leading-7 text-white/70">
+              Sites, aplicativos e sistemas sob medida para empresas.
+            </p>
+          </div>
 
-            <small className="text-right text-sm lg:text-center">
-              © 2026 Zapt
-            </small>
+          <div className="flex flex-col gap-4 md:items-end">
+            <nav aria-label="Navegação do rodapé">
+              <ul className="flex flex-wrap gap-x-8" role="list">
+                {footerLinks.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href} className={linkClassName}>
+                      {link.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-              <p className="col-span-2 flex items-center gap-2 lg:col-span-1 lg:justify-self-end">
-                <span
-                  className="size-2 rounded-full bg-[#c7f33f]"
-                  aria-hidden="true"
-                />
-                Brasil · projetos digitais
-              </p>
-            </div>
+            {contactLinks.length > 0 && (
+              <ul
+                className="flex flex-wrap gap-x-8"
+                aria-label="Contatos da Zapt"
+                role="list"
+              >
+                {contactLinks.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href} className={linkClassName}>
+                      {link.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
+
+        <small className="mt-8 block border-t border-white/12 pt-6 text-sm text-white/65">
+          © 2026 Zapt
+        </small>
+      </div>
     </footer>
   );
 }
