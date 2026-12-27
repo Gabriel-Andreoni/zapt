@@ -95,7 +95,7 @@ const toneStyles: Record<
 };
 
 const cardBase =
-  "group relative flex overflow-hidden rounded-3xl border p-6 shadow-[0_18px_50px_rgba(16,24,43,0.07)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_26px_70px_rgba(16,24,43,0.13)] motion-reduce:transition-none md:p-8";
+  "group relative flex overflow-hidden rounded-3xl border p-6 shadow-[0_18px_50px_rgba(16,24,43,0.07)] transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_26px_70px_rgba(16,24,43,0.13)] motion-reduce:transition-none md:p-8";
 
 export function Services() {
   return (
@@ -129,6 +129,7 @@ export function Services() {
             return (
               <li
                 key={product.id}
+                data-enter="rise"
                 className={`${cardBase} ${tone.card}`}
                 aria-labelledby={`${product.id}-title`}
               >
