@@ -34,7 +34,15 @@ Use the lime highlight sparingly for the highest-priority action, status or key 
 - Base spacing unit: 4 px. Prefer 8, 12, 16, 24, 32, 48 and 64 px.
 - Controls: 8 px radius. Cards and product art: 12–24 px only where the larger form supports the composition.
 - Default motion: 150 ms with explicit transitioned properties. Ambient motion must stop for `prefers-reduced-motion`.
-- Borders are quiet and structural. Shadows should communicate hierarchy, not decoration.
+- Borders are quiet and structural. Shadows are neutral and communicate hierarchy, not decoration.
+- Backgrounds are flat brand colors. Do not add blurred glows, radial color washes, colored shadows or translucent glass surfaces.
+- Section headings stand alone, without a pill, icon or uppercase label above them.
+
+## Copy
+
+- Say what Zapt does in concrete nouns. If a line would still fit another agency after swapping the name, rewrite it.
+- Use only facts that Zapt has confirmed. Do not invent numbers, results, clients or history.
+- Short headings and labels end without a period.
 
 ## Interaction and accessibility
 
@@ -49,8 +57,7 @@ Use the lime highlight sparingly for the highest-priority action, status or key 
 
 The preferred Zapt hero pairs a concise positioning argument with a product-proof visual. It should contain:
 
-1. A short category or capability signal.
-2. One direct headline with a single highlighted phrase.
-3. One primary and, at most, one secondary action.
-4. A visual that proves the claim through process, interface or outcome.
-5. A complete responsive story, including keyboard navigation and reduced motion.
+1. One direct headline that says what Zapt does, with at most one highlighted phrase. No pill, badge or uppercase label above it.
+2. One primary and, at most, one secondary action.
+3. A visual that proves the claim through process, interface or outcome.
+4. A complete responsive story, including keyboard navigation and reduced motion.

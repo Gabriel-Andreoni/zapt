@@ -4,7 +4,6 @@ import {
   Database,
   RefreshCw,
   Rocket,
-  Zap,
 } from "lucide-react";
 
 type ProductTone = "primary" | "paper" | "sky" | "highlight";
@@ -22,39 +21,38 @@ interface Product {
 const products: Product[] = [
   {
     id: "landing-pages",
-    title: "Landing Pages e Sites Institucionais",
-    subtitle: "de Alta Conversão",
+    title: "Sites institucionais e landing pages",
     description:
-      "Páginas otimizadas para transformar visitantes em clientes, com design estratégico, copy direcionada e performance superior.",
+      "Apresentam a sua empresa e levam o visitante até o contato. Cuidamos do design, dos textos e da velocidade da página.",
     icon: Rocket,
     span: "col-span-1 sm:col-span-2 xl:col-span-2 xl:row-span-2",
     tone: "primary",
   },
   {
     id: "web-apps",
-    title: "Desenvolvimento de Aplicações Web",
+    title: "Aplicações web",
     description:
-      "Soluções web sob medida com arquitetura moderna, escalável e experiência fluida para seus usuários.",
+      "Sistemas que rodam no navegador, feitos para uma tarefa específica da sua equipe ou dos seus clientes.",
     icon: Code2,
     span: "col-span-1 sm:col-span-2 xl:col-span-2",
     tone: "paper",
   },
   {
     id: "erp-crm",
-    title: "Sistemas de Gestão Personalizados",
-    subtitle: "ERP / CRM",
+    title: "Sistemas de gestão",
+    subtitle: "ERP e CRM",
     description:
-      "Automatize processos e centralize dados com sistemas feitos sob medida para o seu negócio.",
+      "Reúnem cadastros, processos e dados em um só lugar, seguindo a rotina da sua empresa.",
     icon: Database,
     span: "col-span-1",
     tone: "sky",
   },
   {
     id: "consulting",
-    title: "Consultoria Técnica e Modernização",
-    subtitle: "de Sistemas",
+    title: "Consultoria técnica",
+    subtitle: "e modernização de sistemas",
     description:
-      "Atualize sua stack legada, melhore performance e aplique as melhores práticas de engenharia de software.",
+      "Revisamos sistemas antigos para corrigir lentidão, atualizar a tecnologia e facilitar a manutenção.",
     icon: RefreshCw,
     span: "col-span-1",
     tone: "highlight",
@@ -72,14 +70,14 @@ const toneStyles: Record<
   }
 > = {
   primary: {
-    card: "border-white/15 bg-brand-primary text-white shadow-[0_24px_65px_rgba(5,84,242,0.20)]",
+    card: "border-white/15 bg-brand-primary text-white",
     icon: "bg-white/10 text-white ring-white/20",
     subtitle: "text-white/70",
     description: "text-white/85",
     action: "text-white",
   },
   paper: {
-    card: "border-ink/10 bg-white/90 text-ink backdrop-blur-sm",
+    card: "border-ink/10 bg-white text-ink",
     icon: "bg-brand-primary text-white ring-brand-primary/10",
     subtitle: "text-brand-primary/65",
     description: "text-ink/65",
@@ -149,25 +147,21 @@ export function Services() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header className="mb-10 md:mb-14">
-          <p className="inline-flex items-center gap-2 rounded-full border border-brand-primary/10 bg-brand-primary/10 px-3 py-1.5 text-sm font-semibold text-brand-primary">
-            <Zap className="size-4" aria-hidden="true" />
-            Nossas soluções
-          </p>
           <h2
             id="services-title"
-            className="mt-4 max-w-3xl text-3xl font-bold tracking-[-0.04em] text-ink md:text-4xl lg:text-5xl"
+            className="max-w-3xl text-3xl font-bold tracking-[-0.04em] text-ink md:text-4xl lg:text-5xl"
           >
-            Produtos que aceleram seu negócio
+            O que a Zapt faz
           </h2>
           <p className="mt-3 max-w-2xl text-base leading-7 text-ink/65 md:text-lg">
-            Do primeiro clique à operação completa: tecnologia sob medida para
-            cada etapa do seu crescimento.
+            Do site que apresenta a empresa ao sistema que organiza o dia a dia
+            dela.
           </p>
         </header>
 
         <ul
           className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 xl:grid-cols-4 xl:auto-rows-[minmax(16rem,auto)]"
-          aria-label="Soluções oferecidas pela Zapt"
+          aria-label="Serviços da Zapt"
           role="list"
         >
           {products.map((product) => {
@@ -184,11 +178,6 @@ export function Services() {
                 }`}
                 aria-labelledby={`${product.id}-title`}
               >
-                <div
-                  className="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full bg-current opacity-[0.06] blur-3xl"
-                  aria-hidden="true"
-                />
-
                 {isFeatured && (
                   <>
                     <div

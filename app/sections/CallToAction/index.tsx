@@ -1,4 +1,4 @@
-import { Check, Code2, Gauge, Sparkles } from "lucide-react";
+import { Check, Code2, Gauge } from "lucide-react";
 import { PrimaryAction } from "@/components/ui/primary-action";
 
 function ProductConstellation() {
@@ -130,13 +130,9 @@ export function CallToAction() {
       aria-describedby="cta-description"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="group relative isolate grid min-h-[38rem] overflow-hidden rounded-[2rem] border border-white/15 bg-brand-primary text-white shadow-[0_30px_85px_rgba(5,84,242,0.25)] lg:min-h-[34rem] lg:grid-cols-12">
+        <div className="group relative isolate grid min-h-[38rem] overflow-hidden rounded-[2rem] border border-white/15 bg-brand-primary text-white lg:min-h-[34rem] lg:grid-cols-12">
           <div
             className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.30)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.30)_1px,transparent_1px)] bg-[size:40px_40px] opacity-[0.13] [mask-image:radial-gradient(circle_at_80%_45%,black,transparent_68%)]"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute -top-32 -right-24 size-[30rem] rounded-full bg-brand-secondary/35 blur-[85px]"
             aria-hidden="true"
           />
           <div
@@ -145,28 +141,20 @@ export function CallToAction() {
           />
 
           <header className="relative z-10 flex flex-col items-start justify-center px-6 pt-10 pb-8 sm:px-10 sm:pt-12 lg:col-span-5 lg:p-14 xl:p-16">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold text-white/90 backdrop-blur-sm">
-              <Sparkles
-                className="size-4 text-brand-highlight"
-                aria-hidden="true"
-              />
-              Seu próximo produto digital
-            </p>
-
             <h2
               id="cta-title"
-              className="mt-6 max-w-[11ch] text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] font-semibold tracking-[-0.055em] text-balance"
+              className="max-w-[11ch] text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] font-semibold tracking-[-0.055em] text-balance"
             >
-              Sua ideia pode começar a{" "}
-              <span className="text-white/70">tomar forma hoje.</span>
+              Fale com a Zapt sobre{" "}
+              <span className="text-white/70">o seu projeto</span>
             </h2>
 
             <p
               id="cta-description"
               className="mt-5 max-w-lg text-base leading-7 text-white/85 md:text-lg"
             >
-              Conte o que sua empresa precisa. A Zapt organiza o caminho,
-              constrói a solução e acompanha cada evolução.
+              Conte o que a sua empresa precisa resolver. A partir daí,
+              conversamos sobre o que faz sentido construir.
             </p>
 
             <PrimaryAction
