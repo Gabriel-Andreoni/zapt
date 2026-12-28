@@ -9,6 +9,14 @@ import { EntranceAnimations } from "@/components/motion/entrance";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+  // Título, descrição e imagem do link compartilhado. O título e a descrição são
+  // os do layout; a imagem é app/opengraph-image.png.
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "Zapt",
+    url: "/",
+  },
 };
 
 export default function Home() {
