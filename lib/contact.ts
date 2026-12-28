@@ -12,3 +12,10 @@ const whatsappMessage = encodeURIComponent(
 );
 
 export const whatsappUrl = `https://wa.me/${contact.whatsapp}?text=${whatsappMessage}`;
+
+/** Props dos botões que abrem a conversa. Todos abrem em uma nova aba. */
+export const whatsappLink = {
+  href: whatsappUrl,
+  target: "_blank",
+  rel: "noopener noreferrer",
+};
