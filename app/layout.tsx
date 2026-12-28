@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site";
 import { spaceGrotesk } from "./fonts/fonts";
 import "./globals.css";
 
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Zapt | Sites, aplicativos e sistemas sob medida",
   description:
     "A Zapt faz sites, aplicações web e sistemas de gestão sob medida para empresas, e moderniza sistemas antigos.",
