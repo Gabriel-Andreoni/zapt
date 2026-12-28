@@ -72,3 +72,7 @@ The Zapt hero is carried by its headline, on a flat dark surface. It should cont
 2. One primary and, at most, one secondary action.
 3. No invented interface panels, sample metrics or floating cards. If a visual is added, use real client work.
 4. A complete responsive story, including keyboard navigation and reduced motion.
+
+## 404 page
+
+The 404 is the one page with an illustration: a retro TV (`components/tv-illustration.tsx`) on flat brand blue, in the logo's colors with ink outlines. Its lime knob changes the channel. On this blue surface, text stays solid white and the header uses `surface="blue"`.

@@ -5,19 +5,44 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
-// As seções ficam na página inicial. O contato existe em todas as páginas.
-const navigation = [
-  { label: "Serviços", href: "/#produtos" },
-  { label: "Projetos", href: "/#projetos" },
-  { label: "Sobre", href: "/#sobre" },
-  { label: "Contato", href: "#contato" },
-];
+type SiteHeaderProps = {
+  /** O contato existe em quase todas as páginas. A 404 aponta para o da inicial. */
+  contactHref?: string;
+  /** Cor de fundo da página. No azul, os links ficam brancos para dar contraste. */
+  surface?: "dark" | "blue";
+};
 
 const focus =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-highlight";
 
-export function SiteHeader() {
+const surfaceStyles = {
+  dark: {
+    link: "text-white/72 hover:text-white",
+    action:
+      "border-white/18 bg-white/[0.07] hover:border-brand-highlight/60 hover:bg-white/[0.11] hover:text-brand-highlight",
+    menuButton: "border-white/18 bg-white/[0.07] hover:bg-white/[0.12]",
+  },
+  blue: {
+    link: "text-white underline-offset-8 hover:underline",
+    action: "border-white/45 hover:border-white hover:bg-ink/15",
+    menuButton: "border-white/45 hover:border-white hover:bg-ink/15",
+  },
+};
+
+export function SiteHeader({
+  contactHref = "#contato",
+  surface = "dark",
+}: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const styles = surfaceStyles[surface];
+
+  // As seções ficam na página inicial.
+  const navigation = [
+    { label: "Serviços", href: "/#produtos" },
+    { label: "Projetos", href: "/#projetos" },
+    { label: "Sobre", href: "/#sobre" },
+    { label: "Contato", href: contactHref },
+  ];
 
   return (
     <header
@@ -63,7 +88,7 @@ export function SiteHeader() {
           <a
             key={href}
             href={href}
-            className={`rounded-md py-3 text-sm font-semibold text-white/72 transition-colors duration-150 hover:text-white ${focus}`}
+            className={`rounded-md py-3 text-sm font-semibold transition-colors duration-150 ${styles.link} ${focus}`}
           >
             {label}
           </a>
@@ -71,9 +96,9 @@ export function SiteHeader() {
       </nav>
 
       <a
-        href="#contato"
+        href={contactHref}
         data-enter="menu"
-        className={`hidden min-h-11 items-center gap-2 rounded-lg border border-white/18 bg-white/[0.07] px-4 text-sm font-semibold text-white transition-[background-color,border-color,color] duration-150 hover:border-brand-highlight/60 hover:bg-white/[0.11] hover:text-brand-highlight md:inline-flex ${focus}`}
+        className={`hidden min-h-11 items-center gap-2 rounded-lg border px-4 text-sm font-semibold text-white transition-[background-color,border-color,color] duration-150 md:inline-flex ${styles.action} ${focus}`}
       >
         Pedir orçamento
         <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -86,7 +111,7 @@ export function SiteHeader() {
         aria-expanded={menuOpen}
         aria-controls="hero-mobile-menu"
         onClick={() => setMenuOpen((open) => !open)}
-        className={`flex size-12 items-center justify-center rounded-lg border border-white/18 bg-white/[0.07] text-white transition-colors duration-150 hover:bg-white/[0.12] md:hidden ${focus}`}
+        className={`flex size-12 items-center justify-center rounded-lg border text-white transition-colors duration-150 md:hidden ${styles.menuButton} ${focus}`}
       >
         {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </button>
@@ -108,7 +133,7 @@ export function SiteHeader() {
             </a>
           ))}
           <a
-            href="#contato"
+            href={contactHref}
             onClick={() => setMenuOpen(false)}
             className={`mt-1 flex items-center justify-between rounded-lg bg-brand-highlight px-4 py-3.5 font-bold text-ink ${focus}`}
           >
