@@ -7,6 +7,7 @@ import { PageIntro } from "@/components/layout/page-intro";
 import { EntranceAnimations } from "@/components/motion/entrance";
 import { PrimaryAction } from "@/components/ui/primary-action";
 import { WorkSteps } from "@/components/work-steps";
+import { whatsappLink } from "@/lib/contact";
 import { services, serviceUrl } from "@/lib/services";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -53,7 +54,12 @@ export default async function ServicePage({ params }: Props) {
         title={service.title}
         intro={service.intro}
       >
-        <PrimaryAction href="#contato">Pedir orçamento</PrimaryAction>
+        <PrimaryAction
+          {...whatsappLink}
+          aria-label="Pedir orçamento pelo WhatsApp (abre em uma nova aba)"
+        >
+          Pedir orçamento
+        </PrimaryAction>
       </PageIntro>
 
       <section aria-labelledby="situations-title" className="py-12 md:py-16">

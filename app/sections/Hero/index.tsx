@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { PrimaryAction } from "@/components/ui/primary-action";
+import { whatsappLink } from "@/lib/contact";
 
 const focus =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-highlight";
@@ -60,7 +61,8 @@ export default function Hero() {
           className="mt-8 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:items-center"
         >
           <PrimaryAction
-            href="#contato"
+            {...whatsappLink}
+            aria-label="Começar um projeto pelo WhatsApp (abre em uma nova aba)"
             className="gap-2 px-5 sm:px-5"
             labelClassName="whitespace-nowrap"
           >

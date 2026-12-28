@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ProjectPreview } from "@/components/project-preview";
 import { PrimaryAction } from "@/components/ui/primary-action";
+import { whatsappLink } from "@/lib/contact";
 import {
   getProjectUrl,
   projectPageUrl,
@@ -127,7 +128,8 @@ export function Projects() {
               </p>
             </div>
             <PrimaryAction
-              href="#contato"
+              {...whatsappLink}
+              aria-label="Conversar sobre meu projeto pelo WhatsApp (abre em uma nova aba)"
               className="w-full shrink-0 sm:w-fit sm:text-base"
             >
               Conversar sobre meu projeto

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { whatsappLink } from "@/lib/contact";
 
 type SiteHeaderProps = {
   /** O contato existe em quase todas as páginas. A 404 aponta para o da inicial. */
@@ -96,8 +97,9 @@ export function SiteHeader({
       </nav>
 
       <a
-        href={contactHref}
+        {...whatsappLink}
         data-enter="menu"
+        aria-label="Pedir orçamento pelo WhatsApp (abre em uma nova aba)"
         className={`hidden min-h-11 items-center gap-2 rounded-lg border px-4 text-sm font-semibold text-white transition-[background-color,border-color,color] duration-150 md:inline-flex ${styles.action} ${focus}`}
       >
         Pedir orçamento
@@ -133,8 +135,9 @@ export function SiteHeader({
             </a>
           ))}
           <a
-            href={contactHref}
+            {...whatsappLink}
             onClick={() => setMenuOpen(false)}
+            aria-label="Pedir orçamento pelo WhatsApp (abre em uma nova aba)"
             className={`mt-1 flex items-center justify-between rounded-lg bg-brand-highlight px-4 py-3.5 font-bold text-ink ${focus}`}
           >
             Pedir orçamento
