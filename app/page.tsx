@@ -6,6 +6,7 @@ import { Footer } from "./sections/Footer";
 import { Services } from "./sections/Services";
 import { Projects } from "./sections/Projects";
 import { EntranceAnimations } from "@/components/motion/entrance";
+import { StructuredData } from "@/components/seo/structured-data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -29,6 +30,7 @@ export default function Home() {
       <CallToAction />
       <Footer />
       <EntranceAnimations />
+      <StructuredData />
     </main>
   );
 }
