@@ -6,9 +6,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Zapt | Sites, aplicativos e sistemas sob medida",
+  title: "Criação de sites e sistemas sob medida para empresas | Zapt",
   description:
-    "A Zapt faz sites, aplicações web e sistemas de gestão sob medida para empresas, e moderniza sistemas antigos.",
+    "Criação de sites, aplicações web e sistemas de gestão (ERP e CRM) sob medida para empresas. A Zapt também moderniza sistemas antigos. Peça um orçamento.",
 };
 
 export default function RootLayout({
