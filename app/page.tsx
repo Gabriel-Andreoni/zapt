@@ -1,5 +1,4 @@
-"use client";
-
+import type { Metadata } from "next";
 import Hero from "./sections/Hero";
 import { About } from "./sections/About";
 import { CallToAction } from "./sections/CallToAction";
@@ -7,6 +6,10 @@ import { Footer } from "./sections/Footer";
 import { Services } from "./sections/Services";
 import { Projects } from "./sections/Projects";
 import { EntranceAnimations } from "@/components/motion/entrance";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
