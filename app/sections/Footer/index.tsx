@@ -1,10 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import { contact, whatsappUrl } from "@/lib/contact";
 
 const footerLinks = [
-  { name: "Serviços", href: "#produtos" },
-  { name: "Projetos", href: "#projetos" },
-  { name: "Sobre", href: "#sobre" },
+  { name: "Serviços", href: "/#produtos" },
+  { name: "Projetos", href: "/#projetos" },
+  { name: "Sobre", href: "/#sobre" },
   { name: "Contato", href: "#contato" },
 ];
 
@@ -26,9 +27,9 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-12 lg:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div>
-            <a
-              href="#"
-              aria-label="Zapt, voltar ao início"
+            <Link
+              href="/"
+              aria-label="Zapt, página inicial"
               className="inline-flex items-center gap-3 rounded-lg text-xl font-bold tracking-[-0.04em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-highlight"
             >
               <span className="flex size-10 items-center justify-center rounded-lg bg-white p-1.5">
@@ -41,7 +42,7 @@ export function Footer() {
                 />
               </span>
               Zapt
-            </a>
+            </Link>
             <p className="mt-4 max-w-xs text-base leading-7 text-white/70">
               Sites, aplicativos e sistemas sob medida para empresas.
             </p>

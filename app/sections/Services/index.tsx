@@ -1,14 +1,19 @@
 import {
+  ArrowRight,
   Code2,
   Database,
   RefreshCw,
   Rocket,
 } from "lucide-react";
+import Link from "next/link";
+import { serviceUrl, type ServiceSlug } from "@/lib/services";
 
 type ProductTone = "primary" | "paper" | "sky" | "highlight";
 
 interface Product {
   id: string;
+  slug: ServiceSlug;
+  linkLabel: string;
   title: string;
   subtitle?: string;
   description: string;
@@ -19,6 +24,8 @@ interface Product {
 const products: Product[] = [
   {
     id: "landing-pages",
+    slug: "criacao-de-sites",
+    linkLabel: "Ver criação de sites",
     title: "Sites institucionais e landing pages",
     description:
       "Apresentam a sua empresa e levam o visitante até o contato. Cuidamos do design, dos textos e da velocidade da página.",
@@ -27,6 +34,8 @@ const products: Product[] = [
   },
   {
     id: "web-apps",
+    slug: "aplicacoes-web",
+    linkLabel: "Ver aplicações web",
     title: "Aplicações web",
     description:
       "Sistemas que rodam no navegador, feitos para uma tarefa específica da sua equipe ou dos seus clientes.",
@@ -35,6 +44,8 @@ const products: Product[] = [
   },
   {
     id: "erp-crm",
+    slug: "sistemas-de-gestao",
+    linkLabel: "Ver sistemas de gestão",
     title: "Sistemas de gestão",
     subtitle: "ERP e CRM",
     description:
@@ -44,6 +55,8 @@ const products: Product[] = [
   },
   {
     id: "consulting",
+    slug: "modernizacao-de-sistemas",
+    linkLabel: "Ver modernização de sistemas",
     title: "Consultoria técnica",
     subtitle: "e modernização de sistemas",
     description:
@@ -158,6 +171,16 @@ export function Services() {
                   >
                     {product.description}
                   </p>
+
+                  <div className="mt-auto pt-3">
+                    <Link
+                      href={serviceUrl(product.slug)}
+                      className={`inline-flex min-h-11 items-center gap-2 rounded-md text-base font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${tone.action}`}
+                    >
+                      {product.linkLabel}
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </li>
             );
