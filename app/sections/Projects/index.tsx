@@ -1,113 +1,38 @@
-import Image, { type StaticImageData } from "next/image";
-import { LockKeyhole } from "lucide-react";
+import Link from "next/link";
+import { ProjectPreview } from "@/components/project-preview";
 import { PrimaryAction } from "@/components/ui/primary-action";
-import mvQuiosques from "@/public/projects/mv-quiosques.jpg";
-import valverdeEngenharia from "@/public/projects/valverde-engenharia.jpg";
-import playgroundsMagia from "@/public/projects/playgrounds-magia.jpg";
+import {
+  getProjectUrl,
+  projectPageUrl,
+  projects,
+  type Project,
+} from "@/lib/projects";
 
-type Project = {
-  id: string;
-  name: string;
-  description: string;
-  domain: string;
-  image: StaticImageData;
-  imageAlt: string;
-};
+const [featuredProject, ...otherProjects] = projects;
 
-const featuredProject: Project = {
-  id: "mv-quiosques",
-  name: "MV Quiosques",
-  description:
-    "Site para uma empresa de quiosques, decks e pergolados, com os serviços separados por tipo e pedido de orçamento.",
-  domain: "mvquiosques.com.br",
-  image: mvQuiosques,
-  imageAlt:
-    "Página inicial da MV Quiosques, com quiosques de sapê à beira da piscina e a chamada Quiosques de Madeira Sob Medida.",
-};
+const linkClassName =
+  "inline-flex min-h-11 w-fit items-center rounded-md text-base font-semibold text-brand-primary underline-offset-4 transition-colors duration-150 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary motion-reduce:transition-none sm:text-lg";
 
-const projects: Project[] = [
-  {
-    id: "valverde-engenharia",
-    name: "Valverde Engenharia",
-    description:
-      "Site para uma empresa de segurança contra incêndio, com os serviços de AVCB e CLCB e agendamento de vistoria.",
-    domain: "valverdeengenharia.com.br",
-    image: valverdeEngenharia,
-    imageAlt:
-      "Página inicial da Valverde Engenharia, com destaque para segurança contra incêndio e agendamento de vistoria.",
-  },
-  {
-    id: "playgrounds-magia",
-    name: "Playgrounds Magia",
-    description:
-      "Site para uma fabricante de playgrounds de madeira, com modelos, projetos sob medida e contato para orçamento.",
-    domain: "playgroundsmagia.com.br",
-    image: playgroundsMagia,
-    imageAlt:
-      "Página inicial da Playgrounds Magia, com playground de madeira em um jardim e a chamada Crie Memórias Incríveis.",
-  },
-];
-
-function getProjectUrl(project: Project) {
-  return `https://www.${project.domain}/`;
-}
-
-function ProjectPreview({
-  project,
-  featured = false,
-}: {
-  project: Project;
-  featured?: boolean;
-}) {
+function ProjectLinks({ project }: { project: Project }) {
   return (
-    <a
-      href={getProjectUrl(project)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="block min-w-0 overflow-hidden rounded-xl border border-brand-primary/10 bg-surface-soft transition-colors duration-150 hover:border-brand-primary/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary motion-reduce:transition-none sm:rounded-2xl"
-    >
-      <div
-        aria-hidden="true"
-        className="flex h-9 items-center gap-3 border-b border-brand-primary/8 px-3 sm:h-10 sm:px-4"
+    <div className="flex flex-wrap gap-x-6">
+      <Link
+        href={projectPageUrl(project.id)}
+        aria-label={`Ver o projeto da ${project.name}`}
+        className={linkClassName}
       >
-        <div className="hidden shrink-0 items-center gap-1.5 min-[360px]:flex">
-          <span className="size-2 rounded-full bg-ink/20" />
-          <span className="size-2 rounded-full bg-brand-secondary/60" />
-          <span className="size-2 rounded-full bg-brand-primary/60" />
-        </div>
-        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-md bg-white/80 px-2.5 py-1 text-[0.625rem] font-medium text-ink/70 sm:text-xs">
-          <LockKeyhole className="size-3 shrink-0" />
-          <span className="truncate">{project.domain}</span>
-        </div>
-      </div>
-      <Image
-        data-enter="image"
-        src={project.image}
-        alt={project.imageAlt}
-        placeholder="blur"
-        sizes={
-          featured
-            ? "(min-width: 1280px) 700px, (min-width: 1024px) 57vw, (min-width: 640px) calc(100vw - 96px), calc(100vw - 64px)"
-            : "(min-width: 1280px) 560px, (min-width: 768px) calc(50vw - 72px), (min-width: 640px) calc(100vw - 96px), calc(100vw - 64px)"
-        }
-        className="aspect-[1.94] h-auto w-full object-cover object-top"
-      />
-      <span className="sr-only">(abre o site em uma nova aba)</span>
-    </a>
-  );
-}
-
-function ProjectLink({ project }: { project: Project }) {
-  return (
-    <a
-      href={getProjectUrl(project)}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Visitar site da ${project.name} (abre em uma nova aba)`}
-      className="inline-flex min-h-11 w-fit items-center rounded-md text-base font-semibold text-brand-primary underline-offset-4 transition-colors duration-150 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary motion-reduce:transition-none sm:text-lg"
-    >
-      Visitar site
-    </a>
+        Ver o projeto
+      </Link>
+      <a
+        href={getProjectUrl(project)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Visitar site da ${project.name} (abre em uma nova aba)`}
+        className={linkClassName}
+      >
+        Visitar site
+      </a>
+    </div>
   );
 }
 
@@ -142,7 +67,10 @@ export function Projects() {
             className={`${cardClassName} grid items-center gap-6 p-4 sm:gap-8 sm:p-6 lg:grid-cols-12`}
           >
             <div className="min-w-0 lg:order-2 lg:col-span-7">
-              <ProjectPreview project={featuredProject} featured />
+              <ProjectPreview
+                project={featuredProject}
+                sizes="(min-width: 1280px) 700px, (min-width: 1024px) 57vw, (min-width: 640px) calc(100vw - 96px), calc(100vw - 64px)"
+              />
             </div>
             <div className="min-w-0 px-2 pb-1 sm:px-2 lg:order-1 lg:col-span-5 lg:p-4">
               <h3
@@ -155,19 +83,22 @@ export function Projects() {
                 {featuredProject.description}
               </p>
               <div className="mt-3">
-                <ProjectLink project={featuredProject} />
+                <ProjectLinks project={featuredProject} />
               </div>
             </div>
           </article>
 
           <div className="grid gap-5 md:grid-cols-2 md:gap-6">
-            {projects.map((project) => (
+            {otherProjects.map((project) => (
               <article
                 key={project.id}
                 aria-labelledby={`${project.id}-title`}
                 className={`${cardClassName} flex flex-col p-4 sm:p-6`}
               >
-                <ProjectPreview project={project} />
+                <ProjectPreview
+                  project={project}
+                  sizes="(min-width: 1280px) 560px, (min-width: 768px) calc(50vw - 72px), (min-width: 640px) calc(100vw - 96px), calc(100vw - 64px)"
+                />
                 <div className="flex flex-1 flex-col px-2 pt-6 pb-1">
                   <h3
                     id={`${project.id}-title`}
@@ -179,7 +110,7 @@ export function Projects() {
                     {project.description}
                   </p>
                   <div className="mt-auto pt-3">
-                    <ProjectLink project={project} />
+                    <ProjectLinks project={project} />
                   </div>
                 </div>
               </article>
