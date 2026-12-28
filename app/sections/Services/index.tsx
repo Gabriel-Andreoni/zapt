@@ -108,9 +108,9 @@ export function Services() {
         <header className="mb-10 md:mb-14">
           <h2
             id="services-title"
-            className="max-w-3xl text-3xl font-bold tracking-[-0.04em] text-ink md:text-4xl lg:text-5xl"
+            className="max-w-3xl text-3xl font-bold tracking-[-0.04em] text-balance text-ink md:text-4xl lg:text-5xl"
           >
-            O que a Zapt faz
+            Criação de sites e sistemas para empresas
           </h2>
           <p className="mt-3 max-w-2xl text-base leading-7 text-ink/65 md:text-lg">
             Do site que apresenta a empresa ao sistema que organiza o dia a dia
