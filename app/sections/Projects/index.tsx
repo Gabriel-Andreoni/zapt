@@ -127,8 +127,8 @@ export function Projects() {
             id="projects-title"
             className="text-[clamp(2.5rem,5.4vw,4.5rem)] leading-[1.02] font-bold tracking-[-0.055em] text-ink"
           >
-            Sites que já
-            <span className="block text-brand-primary">estão no ar</span>
+            Sites para empresas
+            <span className="block text-brand-primary">que já estão no ar</span>
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-7 text-pretty text-ink/70 sm:text-lg">
             Três empresas que já usam um site feito pela Zapt. Clique para
